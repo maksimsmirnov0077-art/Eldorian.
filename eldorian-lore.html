@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Хроника Элдориана</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blood: #8b1a1a;
+    --ember: #c0392b;
+    --gold: #c9a84c;
+    --ash: #b0a090;
+    --parchment: #f0e6d0;
+    --dark: #0d0a08;
+    --deep: #1a1208;
+    --smoke: #2a2018;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--dark);
+    color: var(--parchment);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.85;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(139,26,26,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(139,26,26,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(26,18,8,1) 0%, rgba(13,10,8,1) 100%);
+    z-index: -2;
+  }
+
+  /* Noise texture overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 70px 0 50px;
+    position: relative;
+  }
+
+  .header-ornament {
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.7;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(26px, 6vw, 48px);
+    font-weight: 700;
+    color: var(--parchment);
+    line-height: 1.2;
+    letter-spacing: 2px;
+    text-shadow:
+      0 0 40px rgba(201,168,76,0.3),
+      0 0 80px rgba(139,26,26,0.2);
+    animation: fadeIn 1.2s ease forwards;
+  }
+
+  .subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 16px;
+    opacity: 0.6;
+    animation: fadeIn 1.4s ease forwards;
+  }
+
+  .header-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 32px 0;
+    animation: fadeIn 1.6s ease forwards;
+  }
+
+  .header-divider::before,
+  .header-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  .divider-symbol {
+    color: var(--gold);
+    font-size: 18px;
+    opacity: 0.7;
+  }
+
+  /* INTRO BLOCK */
+  .intro {
+    text-align: center;
+    font-style: italic;
+    color: var(--ash);
+    font-size: 16px;
+    max-width: 520px;
+    margin: 0 auto 60px;
+    padding: 24px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 2px;
+    background: rgba(255,255,255,0.02);
+    animation: fadeIn 1.8s ease forwards;
+  }
+
+  /* CHAPTER */
+  .chapter {
+    margin-bottom: 56px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUp 0.8s ease forwards;
+  }
+
+  .chapter:nth-child(1) { animation-delay: 0.1s; }
+  .chapter:nth-child(2) { animation-delay: 0.2s; }
+  .chapter:nth-child(3) { animation-delay: 0.3s; }
+  .chapter:nth-child(4) { animation-delay: 0.4s; }
+  .chapter:nth-child(5) { animation-delay: 0.5s; }
+  .chapter:nth-child(6) { animation-delay: 0.6s; }
+  .chapter:nth-child(7) { animation-delay: 0.7s; }
+  .chapter:nth-child(8) { animation-delay: 0.8s; }
+  .chapter:nth-child(9) { animation-delay: 0.9s; }
+  .chapter:nth-child(10) { animation-delay: 1.0s; }
+
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .chapter-year {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0.8;
+  }
+
+  .chapter-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.3), transparent);
+  }
+
+  .chapter-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 600;
+    color: var(--parchment);
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .chapter p {
+    color: #d4c8b8;
+    margin-bottom: 14px;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* DROP CAP */
+  .chapter p:first-of-type::first-letter {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 64px;
+    float: left;
+    line-height: 0.8;
+    margin: 8px 12px 0 0;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(201,168,76,0.4);
+  }
+
+  /* HIGHLIGHT QUOTE */
+  .lore-quote {
+    margin: 28px 0;
+    padding: 20px 28px;
+    border-left: 2px solid var(--blood);
+    background: rgba(139,26,26,0.08);
+    font-style: italic;
+    color: var(--ash);
+    font-size: 17px;
+    position: relative;
+  }
+
+  .lore-quote::before {
+    content: '❝';
+    position: absolute;
+    top: -8px;
+    left: 20px;
+    font-size: 32px;
+    color: var(--blood);
+    opacity: 0.5;
+    font-style: normal;
+  }
+
+  /* BATTLE STAT */
+  .battle-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .stat {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 10px 18px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* SEPARATOR */
+  .chapter-sep {
+    text-align: center;
+    margin: 48px 0;
+    opacity: 0.3;
+  }
+
+  .chapter-sep::before {
+    content: '— ✦ ✦ ✦ —';
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 8px;
+    color: var(--gold);
+  }
+
+  /* EPILOGUE */
+  .epilogue {
+    margin-top: 64px;
+    padding: 40px;
+    border: 1px solid rgba(139,26,26,0.3);
+    background: rgba(139,26,26,0.05);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .epilogue::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(139,26,26,0.1) 0%, transparent 70%);
+  }
+
+  .epilogue-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20px;
+    color: var(--blood);
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(139,26,26,0.5);
+  }
+
+  .epilogue p {
+    color: var(--ash);
+    font-style: italic;
+    font-size: 17px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-text {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    opacity: 0.3;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--blood); border-radius: 2px; }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .container { padding: 0 16px 60px; }
+    .header { padding: 50px 0 36px; }
+    .chapter p:first-of-type::first-letter { font-size: 48px; }
+    .epilogue { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-ornament">Летопись Проклятого Континента</div>
+    <h1>Хроника<br>Элдориана</h1>
+    <div class="subtitle">705 — 881 год от основания союза</div>
+    <div class="header-divider">
+      <span class="divider-symbol">⚔</span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    «Эти слова писались кровью тех, кто помнил. Теперь помнить некому — пусть хоть камни говорят за павших.»
+  </div>
+
+  <!-- CHAPTERS -->
+  <div id="chapters">
+
+    <!-- 1 -->
+    <div class="chapter">
+      <div class="chapter-header">
+        <span class="chapter-year">До 705 года</span>
+        <div class="chapter-line"></div>
+      </div>
+      <div class="chapter-title">Три Королевства под Двумя Лунами</div>
+      <p>В далёкие времена, когда континент Элдориан ещё сиял под лучами двух лун, мир людей был разделён на гордые королевства и царства, каждое из которых ревностно охраняло свои границы. Гресельское царство, известное своими плодородными полями и искусными кузнецами, простиралось на севере, где холмы укрывали древние руины. Королевство Затан, с его неприступными горами и воинственными кланами, доминировало на востоке, а Королевство Тиленор, с его морскими портами и мудрыми магами, расстилалось вдоль южных берегов.</p>
+      <p>Эти земли жили в относительном мире, прерываемом лишь мелкими стычками за ресурсы или торговые пути. Но всё изменилось в 705 году, когда небо над Элдорианом раскололось, словно ткань реальности была разорвана когтями невидимого зверя.</p>
+    </div>
+
+    <div class="chapter-sep"></div>
+
+    <!-- 2 -->
+    <div class="chapter">
+      <div class="chapter-header">
+        <span class="chapter-year">705 год</span>
+        <div class="chapter-line"></div>
+      </div>
+      <div class="chapter-title">Врата Ада</div>
+      <p>Это было появление Врат Ада — тёмных порталов, изрыгнувших орды демонов из бездны. Никто не знал их истинного происхождения: некоторые шептали о древнем проклятии, наложенном забытыми богами на жадных королей; другие винили магов Тиленора, экспериментировавших с запретными ритуалами.</p>
+      <p>Врата возникли внезапно, в диких лесах близ города Антерто, где первое сражение вспыхнуло как лесной пожар. Демоны, рогатые твари с пылающими глазами и клыками, способными разрывать доспехи, хлынули наружу, сея хаос. Жители Антерто, простые фермеры и ремесленники, схватились за вилы и мечи, но их сопротивление было сломлено в считанные часы.</p>
+      <div class="lore-quote">Это стало первым столкновением, предвещавшим грядущую бурю, и заставило три королевства осознать угрозу. В спешке они заключили союз, объединив силы под общим знаменем.</div>
+    </div>
+
+    <div class="chapter-sep"></div>
+
+    <!-- 3 -->
+    <div class="chapter">
+      <div class="chapter-header">
+        <span class="chapter-year">706 — 710 годы</span>
+        <div class="chapter-line"></div>
+      </div>
+      <div class="chapter-title">Битва за Храсент и Падение Альстера</div>
+      <p>В 706 году союзные войска, насчитывавшие десять тысяч солдат, двинулись на город Храсент, который демоны захватили как плацдарм. Битва длилась три дня: улицы заполнились кровью, а воздух — криками умирающих. Союзники одержали победу, но цена была ужасной — половина армии полегла, а выжившие шептали о «пирровой» победе.</p>
+      <p>С 707 по 709 год союзники удерживали город Альстер, стратегический форпост на реке, соединявшей три королевства. Шесть тяжёлых осад обрушились на его стены: демоны вызывали бури и призывали теневых зверей, чтобы прорвать оборону.</p>
+      <div class="battle-stats">
+        <span class="stat">⚔ 6 осад Альстера</span>
+        <span class="stat">☠ 18 000 погибших при освобождении</span>
+        <span class="stat">✦ Первая полная аннигиляция</span>
+      </div>
+      <p>В 710 году город пал: демоны прорвались через подземные туннели, вырытые их рабами-троллями. Попытка освободить Альстер обернулась кровавой резнёй — никто не выжил. Это сломило дух многих.</p>
+    </div>
+
+    <div class="chapter-sep"></div>
+
+    <!-- 4 -->
+    <div class="chapter">
+      <div class="chapter-header">
+        <span class="chapter-year">733 — 738 годы</span>
+        <div class="chapter-line"></div>
+      </div>
+      <div class="chapter-title">Граззель и Ритуал Толлера</div>
+      <p>Двадцать лет прошли в напряжённом затишье. Союз восстанавливал силы, строя крепости и обучая новых воинов, в то время как демоны консолидировали свои завоевания. В 733 году война вспыхнула вновь: шесть тысяч демонов, ведомых вождём Граззелем — огромным рогатым гигантом с огненным хлыстом, — напали на Веларион в Королевстве Тиленор.</p>
+      <div class="lore-quote">Их дуэль длилась часы: клинок Элдрина, зачарованный древними рунами, рассёк броню демона, нанеся тяжёлые раны. Демоны отступили, но Граззель выжил, затаив злобу.</div>
+      <p>В 735 году демоны попытались возвести Толлера — мудрого, но жестокого демона-жреца — в статус бога. Ритуал вышел из-под контроля: вспышка хаотической магии уничтожила всех участников, а Толлер исчез без следа, поглощённый бездной. С 738 года наступило шестидесятилетнее перемирие.</p>
+    </div>
+
+    <div class="chapter-sep"></div>
+
+    <!-- 5 -->
+    <div class="chapter">
+      <div class="chapter-header">
+        <span class="chapter-year">800 — 813 годы</span>
+        <div class="chapter-line"></div>
+      </div>
+      <div class="chapter-title">Возобновление Войны. Осада Гноэра</div>
+      <p>К 800 году демоны, окрепшие и голодные, возобновили натиск. Десять тысяч их воинов штурмовали древнюю столицу Гноэр в Гресельском царстве, где тридцать тысяч защитников сражались отчаянно. Гноэр пал после месяца осады — демоны разграбили сокровища, а жителей обратили в рабов.</p>
+      <p>В 805 году последовали поражения под Шанбургом и Отерном: в Шанбурге демоны использовали летающих гарпий, в Отерне — ядовитый туман, отравляющий реки. Другие континенты начали слать подкрепления: эльфийские лучники из далёких лесов, гномьи инженеры с тяжёлой артиллерией. В 808 году союз отбил Отерн — улицы утопали в крови, но люди выстояли.</p>
+      <div class="battle-stats">
+        <span class="stat">🏹 Эльфийские лучники</span>
+        <span class="stat">⚙ Гномьи инженеры</span>
+        <span class="stat">☠ Гноэр захвачен, 800 г.</span>
+      </div>
+    </div>
+
+    <div class="chapter-sep"></div>
+
+    <!-- 6 -->
+    <div class="chapter">
+      <div class="chapter-header">
+        <span class="chapter-year">813 — 831 годы</span>
+        <div class="chapter-line"></div>
+      </div>
+      <div class="chapter-title">Осада и Падение Ранлода</div>
+      <p>Демоны, чтобы прокормить растущую армию, усилили грабежи: они опустошали деревни, угоняли скот и пожирали пленников. В 813 году началась эпическая осада Ранлода в Королевстве Затан. Город, укреплённый магией и стенами из обсидиана, стал ареной жесточайшей битвы. Авантюристы высоких рангов из гильдий — маги, воины и ассасины — присоединились к обороне.</p>
+      <p>Ранлод отбивал атаки до 830 года, но затем демоны окружили его, отрезав подкрепления. В финальной осаде семь тысяч солдат и четыреста авантюристов сражались насмерть. Но в 831 году Ранлод пал — демоны прорвались, сея резню.</p>
+      <div class="lore-quote">Однако победа демонов была недолгой. Пятнадцать тысяч кавалеристов союза провели рейд по захваченным землям. В трёх молниеносных боях они освободили города, включая Ранлод. Это стала последней крупной победой союза и всего мира.</div>
+    </div>
+
+    <div class="chapter-sep"></div>
+
+    <!-- 7 -->
+    <div class="chapter">
+      <div class="chapter-header">
+        <span class="chapter-year">836 — 881 годы</span>
+        <div class="chapter-line"></div>
+      </div>
+      <div class="chapter-title">Эпоха Кошмара. Последняя Битва</div>
+      <p>С 836 по 870 год последовал кошмар: демоны озверели, убивая всё живое без разбора, пожирая трупы в каннибальском исступлении. Сотни тысяч погибли в битвах, слишком ужасных для описания — шептали о реках крови и полях костей.</p>
+      <p>Под командованием короля Веллёра Третьего союз собрал сто двадцать тысяч солдат для контрнаступления. В 881 году произошла катастрофа: полномасштабная битва развернулась на равнинах. Семьдесят тысяч демонов против ста пятидесяти тысяч людей. Две недели длился ад — стрелы тучами, магия разрывала землю, крики не смолкали.</p>
+      <div class="battle-stats">
+        <span class="stat">⚔ 70 000 демонов</span>
+        <span class="stat">☠ 150 000 воинов союза</span>
+        <span class="stat">✦ 90% армии уничтожено</span>
+      </div>
+      <p>Демоны одержали верх, уничтожив девяносто процентов союзной армии. Мобилизационные ресурсы иссякли. Король, сломленный шизофренией и депрессией, покончил с собой.</p>
+    </div>
+
+    <div class="chapter-sep"></div>
+
+    <!-- EPILOGUE -->
+    <div class="epilogue">
+      <div class="epilogue-title">⚰ Конец Элдориана</div>
+      <p>После этого другие континенты отвернулись, готовясь к обороне своих земель. Элдориан пал: демоны захватили континент, убивая или пожирая людей. Последние очаги сопротивления тухнут, жизнь вымирает под тенью Врат.</p>
+      <br>
+      <p><strong style="font-family:'Cinzel',serif; letter-spacing:2px; color: var(--blood); font-style:normal;">Теперь Элдориан — мёртвая земля, где эхо былых битв предупреждает: демоны не знают пощады.</strong></p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-text">Хроника составлена по свидетельствам выживших</div>
+  </div>
+
+</div>
+
+</body>
+</html>
